@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Log in | CampusBite</title>
+  <meta name="description" content="Log in to CampusBite">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="auth-wrap">
+    <section class="auth-side">
+      <h1>Welcome back.</h1>
+      <p>Pick up where you left off: your profile, your restaurants and your menus are waiting.</p>
+    </section>
+    <section class="auth-main">
+      <div class="auth-card">
+        <h2>Log in</h2>
+        <p class="muted">New here? <a href="register.html"><strong>Create an account</strong></a></p>
+        <div id="login-notice" class="notice hidden" role="status"></div>
+        <form id="login-form" novalidate>
+          <p class="form-error" role="alert"></p>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="password">Password</label>
+            <div class="pw-wrap"><input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" aria-label="Show password" data-toggle-pw>Show</button></div></div>
+          <button class="btn btn--primary btn--block" type="submit">Log in</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Campus food, found | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-title">What's for lunch?</h1>
+          <p class="lead">Browse the restaurants on your campus, see what's on every menu, and find something good within your budget.</p>
+          <div class="mode-switch" role="group" aria-label="Search for">
+            <button type="button" data-mode="restaurants" aria-pressed="true">Restaurants</button>
+            <button type="button" data-mode="dishes" aria-pressed="false">Dishes</button>
+          </div>
+          <form class="search-bar" id="hero-search" role="search">
+            <label class="sr-only" for="hero-q">Search</label>
+            <input id="hero-q" type="search" maxlength="100" placeholder="Search restaurants" autocomplete="off">
+            <button class="btn btn--primary" type="submit">Search</button>
+          </form>
+        </div>
+        <aside class="fresh hidden" id="fresh" aria-label="Recently added dishes">
+          <h3>Fresh on the menu</h3>
+          <div id="fresh-list"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Open now on campus</h2><a class="btn btn--ghost btn--sm" href="restaurants.html">See all restaurants</a></div>
+        <div class="grid" id="open-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </section>
+    <section class="section" id="cuisine-section" hidden>
+      <div class="container"><h2>Browse by cuisine</h2><div class="chips" id="cuisine-chips"></div></div>
+    </section>
+    <section class="section" id="owner-cta">
+      <div class="container"><div class="card card--pad row row--between">
+        <div><h2>Run a kitchen on campus?</h2><p class="muted">List your restaurant, build your menu and keep prices and availability up to date.</p></div>
+        <a class="btn btn--dark" href="register.html?role=RESTAURANT_OWNER">List your restaurant</a>
+      </div></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

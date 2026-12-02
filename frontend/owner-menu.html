@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Menu management | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div class="page-head row row--between"><div><p><a href="owner-dashboard.html">&larr; My restaurants</a></p><h1 id="menu-title">Menu</h1><p class="muted" id="menu-sub"></p></div>
+        <div class="row"><a class="btn btn--outline" id="public-link" href="#">View public page</a><button type="button" class="btn btn--primary" id="add-item">Add food item</button></div></div>
+      <div class="two-col">
+        <aside class="card card--pad">
+          <h2>Categories</h2>
+          <form id="cat-form" class="row" novalidate>
+            <label class="sr-only" for="cat-name">New category name</label>
+            <input class="input input--flex" id="cat-name" name="name" placeholder="e.g. Starters" minlength="2" maxlength="60" required>
+            <button class="btn btn--dark btn--sm" type="submit">Add</button>
+          </form>
+          <p class="form-error" id="cat-error" role="alert"></p>
+          <ul class="list" id="cat-list"></ul>
+        </aside>
+        <section class="card">
+          <div class="toolbar toolbar--pad">
+            <div class="field grow"><label for="i-q">Search items</label><input class="input" id="i-q" type="search" maxlength="100"></div>
+            <div class="field"><label for="i-cat">Category</label><select class="select" id="i-cat"><option value="">All</option></select></div>
+          </div>
+          <div id="item-list"></div>
+          <nav class="pagination pagination--tight" id="pagination" aria-label="Pagination"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/owner-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Create account | CampusBite</title>
+  <meta name="description" content="Create a CampusBite account">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="auth-wrap">
+    <section class="auth-side">
+      <h1>Good food, close to class.</h1>
+      <p>Join as a customer to browse menus, or as a restaurant owner to put your kitchen in front of the campus.</p>
+    </section>
+    <section class="auth-main">
+      <div class="auth-card">
+        <h2>Create your account</h2>
+        <p class="muted">Already registered? <a href="login.html"><strong>Log in</strong></a></p>
+        <form id="register-form" novalidate>
+          <p class="form-error" role="alert"></p>
+          <div class="field"><span class="label" id="role-label">I want to</span>
+            <div class="role-picker" role="radiogroup" aria-labelledby="role-label">
+              <label><input type="radio" name="role" value="CUSTOMER" checked><span>Order food<small>Customer</small></span></label>
+              <label><input type="radio" name="role" value="RESTAURANT_OWNER"><span>Sell food<small>Restaurant owner</small></span></label>
+              <label><input type="radio" name="role" value="DELIVERY_PARTNER"><span>Deliver<small>Delivery partner</small></span></label>
+            </div></div>
+          <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" autocomplete="name" minlength="2" maxlength="100" required></div>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone <span class="muted">(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="password">Password</label>
+            <div class="pw-wrap"><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="pw-hint">
+            <button type="button" class="pw-toggle" aria-label="Show password" data-toggle-pw>Show</button></div>
+            <span class="hint" id="pw-hint">At least 8 characters, with a letter and a number.</span></div>
+          <button class="btn btn--primary btn--block" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

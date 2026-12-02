@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>My orders | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div class="page-head"><h1>My orders</h1><p class="muted">Track your orders and look back at past ones.</p></div>
+      <div id="subnav"></div>
+      <form class="filters" id="filters" role="search" aria-label="Filter orders">
+        <div class="field grow"><label for="f-q">Search</label><input class="input" id="f-q" type="search" maxlength="60" placeholder="Order number or restaurant"></div>
+        <div class="field field--sm"><label for="f-status">Status</label><select class="select" id="f-status">
+          <option value="">All statuses</option><option value="ACTIVE">In progress</option><option value="PENDING">Pending</option><option value="ACCEPTED">Accepted</option><option value="PREPARING">Preparing</option>
+          <option value="READY_FOR_PICKUP">Ready for pickup</option><option value="OUT_FOR_DELIVERY">Out for delivery</option><option value="DELIVERED">Delivered</option>
+          <option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option><option value="REFUND_REQUESTED">Refund requested</option><option value="REFUNDED">Refunded</option></select></div>
+        <div class="field field--sm"><label for="f-from">From</label><input class="input" id="f-from" type="date"></div>
+        <div class="field field--sm"><label for="f-to">To</label><input class="input" id="f-to" type="date"></div>
+        <div class="field field--sm"><label for="f-sort">Sort</label><select class="select" id="f-sort"><option value="created_at:desc">Newest first</option><option value="created_at:asc">Oldest first</option><option value="total_amount:desc">Highest total</option><option value="total_amount:asc">Lowest total</option></select></div>
+        <button type="button" class="btn btn--ghost" id="f-clear">Clear</button>
+      </form>
+      <p class="filters-note" id="count" aria-live="polite"></p>
+      <div class="order-list" id="list"></div>
+      <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

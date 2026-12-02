@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Restaurant | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div id="rest-head"></div>
+    <div class="container section" id="menu-section" hidden>
+      <div class="section-head"><h2>Menu</h2><a class="btn btn--outline btn--sm hidden" id="manage-link" href="#">Manage this menu</a></div>
+      <div class="chips" id="category-chips" role="group" aria-label="Categories"></div>
+      <form class="toolbar" id="menu-filters" role="search" aria-label="Filter menu">
+        <div class="field grow"><label for="m-q">Search the menu</label><input class="input" id="m-q" type="search" maxlength="100" placeholder="Search dishes"></div>
+        <div class="field price-field"><label for="m-min">Min price</label><input class="input" id="m-min" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field price-field"><label for="m-max">Max price</label><input class="input" id="m-max" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="m-sort">Sort by</label><select class="select" id="m-sort">
+          <option value="name:asc">Name A to Z</option><option value="price:asc">Price low to high</option><option value="price:desc">Price high to low</option></select></div>
+        <label class="check"><input type="checkbox" id="m-veg"> Vegetarian</label>
+        <label class="check"><input type="checkbox" id="m-avail"> Hide sold out</label>
+      </form>
+      <p class="filters-note" id="result-count" aria-live="polite"></p>
+      <div class="grid" id="menu-grid"></div>
+      <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+    </div>
+    <div class="container section" id="reviews-section" hidden>
+      <div class="section-head"><h2>Reviews</h2></div>
+      <div id="review-summary"></div>
+      <div class="stack" id="review-list"></div>
+      <p><button type="button" class="btn btn--outline hidden" id="more-reviews">Show more reviews</button></p>
+    </div>
+    <div class="container section hidden" id="rest-error"></div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/restaurant.js"></script>
+</body>
+</html>

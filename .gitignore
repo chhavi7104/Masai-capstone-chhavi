@@ -1,0 +1,22 @@
+# secrets
+.env
+*.env.local
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# uploads (user content)
+backend/uploads/*/*
+!backend/uploads/**/.gitkeep
+# node / test artifacts
+node_modules/
+e2e/screenshots/
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+# build output / local test artifacts
+dist/
+*.log

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Refund management | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div class="page-head"><h1>Refund requests</h1><p class="muted">Review requests from customers for delivered orders.</p></div>
+      <div class="tabs" role="tablist" aria-label="Refund status">
+        <button type="button" role="tab" data-status="REQUESTED" aria-selected="true">Waiting for you</button>
+        <button type="button" role="tab" data-status="APPROVED" aria-selected="false">Approved</button>
+        <button type="button" role="tab" data-status="REJECTED" aria-selected="false">Rejected</button>
+        <button type="button" role="tab" data-status="" aria-selected="false">All</button>
+      </div>
+      <div class="stack" id="list"></div>
+      <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/order-ops.js"></script>
+  <script src="js/owner-refunds.js"></script>
+</body>
+</html>

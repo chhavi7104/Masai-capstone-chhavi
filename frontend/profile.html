@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Your profile | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div class="page-head"><h1>Your profile</h1><p class="muted">Keep your details current so restaurants and couriers can reach you.</p></div>
+      <div class="two-col">
+        <aside class="card card--pad stack" id="avatar-card">
+          <div class="row"><div id="avatar-slot"></div>
+            <div><strong id="p-name"></strong><br><span class="badge badge--role" id="p-role"></span></div></div>
+          <div class="row">
+            <label class="btn btn--outline btn--sm" for="avatar-file">Upload photo</label>
+            <input class="sr-only" type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp">
+            <button type="button" class="btn btn--ghost btn--sm hidden" id="avatar-remove">Remove</button>
+          </div>
+          <p class="hint muted">JPEG, PNG or WebP, up to 5 MB.</p>
+          <dl class="kv"><dt>Email</dt><dd id="p-email"></dd><dt>Member since</dt><dd id="p-since"></dd></dl>
+        </aside>
+        <div class="stack">
+          <form class="card card--pad" id="profile-form" novalidate>
+            <h2>Details</h2>
+            <p class="form-error" role="alert"></p>
+            <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" minlength="2" maxlength="100" required></div>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" readonly aria-describedby="email-hint"><span class="hint" id="email-hint">Email can't be changed.</span></div>
+            <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" placeholder="+91 98765 43210"></div>
+            <button class="btn btn--primary" type="submit">Save changes</button>
+          </form>
+          <form class="card card--pad" id="password-form" novalidate>
+            <h2>Change password</h2>
+            <p class="form-error" role="alert"></p>
+            <div class="field"><label for="current_password">Current password</label><input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password" required></div>
+            <div class="field"><label for="new_password">New password</label><input class="input" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><span class="hint">At least 8 characters, with a letter and a number.</span></div>
+            <button class="btn btn--dark" type="submit">Update password</button>
+          </form>
+          <div><button type="button" class="btn btn--outline" id="logout-all">Log out</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

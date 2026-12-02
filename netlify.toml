@@ -1,0 +1,8 @@
+# Alternative static host for the frontend (the backend stays on Render).
+# Netlify: New site from Git -> set the environment variable API_URL=https://<your-api>.onrender.com
+[build]
+  command = "node scripts/build-frontend.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

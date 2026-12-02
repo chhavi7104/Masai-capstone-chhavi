@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Dashboard | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div class="page-head"><h1 id="greeting">Hello</h1><p class="muted">Here's what's cooking on campus.</p></div>
+      <div class="two-col">
+        <aside class="card card--pad" id="profile-card"></aside>
+        <div class="stack">
+          <div class="stats" id="stats" aria-live="polite"></div>
+          <a class="teaser" href="insights.html"><div><strong>My Order Insights</strong><span>Your favourite dishes, your spending, and picks made for you.</span></div><span class="btn btn--primary btn--sm">Open</span></a>
+          <form class="search-bar search-bar--wide card" id="dash-search" role="search">
+            <label class="sr-only" for="dash-q">Search restaurants</label>
+            <input id="dash-q" type="search" maxlength="100" placeholder="Search restaurants">
+            <button class="btn btn--dark" type="submit">Search</button>
+          </form>
+          <section id="orders-section" hidden><div class="section-head"><h2>Your orders in progress</h2><a class="btn btn--ghost btn--sm" href="orders.html">All orders</a></div>
+            <div class="order-list" id="active-orders"></div></section>
+          <section><div class="section-head"><h2>Open now</h2><a class="btn btn--ghost btn--sm" href="restaurants.html">All restaurants</a></div>
+            <div class="grid" id="open-grid"></div></section>
+          <section><div class="section-head"><h2>New on the menu</h2><a class="btn btn--ghost btn--sm" href="restaurants.html?tab=dishes">Browse dishes</a></div>
+            <div class="grid" id="new-grid"></div></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

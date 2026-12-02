@@ -1,0 +1,64 @@
+# Render Blueprint: backend (FastAPI web service) + frontend (static site).
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repository. Then fill in the variables marked
+# "sync: false" (Render asks for them; they are stored encrypted and never committed to git).
+services:
+  # ------------------------------------------------------------------ backend
+  - type: web
+    name: campusbite-api
+    runtime: python
+    plan: free                     # free instances sleep when idle (see README: background reminders only run while awake)
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    # --proxy-headers: use the real client IP behind Render's load balancer (rate limiting + logs)
+    # --no-access-log: the app writes its own request log (path only, request id, no secrets)
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --no-access-log
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: ENVIRONMENT
+        value: production
+      - key: WEB_CONCURRENCY       # ONE process: the reminder scheduler runs inside the app
+        value: "1"
+      - key: DATABASE_URL          # Supabase: Project Settings -> Database -> Connection string (Session pooler)
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: JWT_SECRET_KEY        # random 64+ chars; Render generates one for you
+        generateValue: true
+      - key: FRONTEND_URL          # e.g. https://campusbite-web.onrender.com  (becomes the CORS allow-list)
+        sync: false
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL          # https://<project-ref>.supabase.co
+        sync: false
+      - key: SUPABASE_KEY          # service-role / secret key (server side only)
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: campusbite-images
+      - key: GEMINI_API_KEY        # https://aistudio.google.com/apikey
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: LOG_FORMAT
+        value: json
+      - key: LOG_LEVEL
+        value: INFO
+      - key: REMINDERS_ENABLED
+        value: "true"
+      - key: DUMMY_PAYMENTS_ENABLED   # simulated payments (no real gateway in this project)
+        value: "true"
+
+  # ------------------------------------------------------------------ frontend
+  - type: web
+    name: campusbite-web
+    runtime: static
+    buildCommand: node scripts/build-frontend.mjs
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: API_URL               # e.g. https://campusbite-api.onrender.com
+        sync: false

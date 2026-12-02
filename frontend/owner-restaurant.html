@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: http://localhost:8000 http://127.0.0.1:8000 https:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Restaurant details | CampusBite</title>
+  <meta name="description" content="Order from restaurants on your campus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container container--narrow">
+      <div class="page-head"><p><a href="owner-dashboard.html">&larr; My restaurants</a></p><h1 id="form-title">Add a restaurant</h1></div>
+      <div class="stack">
+        <form class="card card--pad" id="rest-form" novalidate>
+          <p class="form-error" role="alert"></p>
+          <div class="grid-2">
+            <div class="field"><label for="name">Restaurant name</label><input class="input" id="name" name="name" minlength="2" maxlength="120" required></div>
+            <div class="field"><label for="cuisine_type">Cuisine</label><input class="input" id="cuisine_type" name="cuisine_type" list="cuisines" minlength="2" maxlength="60" required placeholder="e.g. North Indian"><datalist id="cuisines"></datalist></div>
+          </div>
+          <div class="field"><label for="description">Description</label><textarea class="textarea" id="description" name="description" maxlength="1000" placeholder="What makes your kitchen special?"></textarea></div>
+          <div class="field"><label for="address">Address on campus</label><input class="input" id="address" name="address" minlength="3" maxlength="255" required></div>
+          <div class="grid-2">
+            <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel"></div>
+            <div class="field"><span class="label">Status</span><label class="switch"><input type="checkbox" id="is_open" name="is_open" checked><span class="track"></span><span id="open-label">Open for orders</span></label></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="opening_time">Opens</label><input class="input" id="opening_time" name="opening_time" type="time"></div>
+            <div class="field"><label for="closing_time">Closes</label><input class="input" id="closing_time" name="closing_time" type="time"></div>
+          </div>
+          <button class="btn btn--primary" type="submit" id="save-btn">Create restaurant</button>
+        </form>
+
+        <section class="card card--pad hidden" id="image-card">
+          <h2>Cover photo</h2>
+          <div class="upload-box"><div class="preview" id="rest-preview"></div>
+            <div><label class="btn btn--outline btn--sm" for="rest-image">Choose photo</label>
+            <input class="sr-only" type="file" id="rest-image" accept="image/png,image/jpeg,image/webp">
+            <p class="hint muted">JPEG, PNG or WebP, up to 5 MB.</p></div></div>
+        </section>
+
+        <section class="card card--pad hidden" id="menu-card">
+          <div class="row row--between"><div><h2>Menu</h2><p class="muted" id="menu-summary"></p></div><a class="btn btn--dark" id="menu-link" href="#">Manage menu</a></div>
+        </section>
+
+        <section class="danger-zone hidden" id="danger-card">
+          <h3>Delete this restaurant</h3>
+          <p>This permanently removes the restaurant, its categories and every menu item.</p>
+          <button type="button" class="btn btn--danger-outline" id="delete-btn">Delete restaurant</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/owner-restaurant.js"></script>
+</body>
+</html>

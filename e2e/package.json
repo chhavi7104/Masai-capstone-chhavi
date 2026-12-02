@@ -1,0 +1,1 @@
+{"name":"campusbite-e2e","private":true,"type":"module","version":"1.0.0","description":"Browser integration tests (frontend + live backend)","scripts":{"test":"node e2e.mjs"},"dependencies":{"@sparticuz/chromium":"^153.0.0","playwright-core":"^1.65.1"}}
