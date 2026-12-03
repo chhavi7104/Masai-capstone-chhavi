@@ -1,6 +1,7 @@
 # secrets
 .env
 *.env.local
+backend/.env.example
 # python
 __pycache__/
 *.pyc
