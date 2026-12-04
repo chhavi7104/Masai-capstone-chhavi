@@ -1,5 +1,5 @@
 # secrets
-.env
+backend/.env
 *.env.local
 backend/.env.example
 # python
